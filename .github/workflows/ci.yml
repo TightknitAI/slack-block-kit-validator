@@ -8,13 +8,9 @@ on:
       - "docs/**"
       - "demo/**"
       - "LICENSE"
+  # No paths-ignore here: these jobs are required checks, so they must report on every PR.
   pull_request:
     branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - "demo/**"
-      - "LICENSE"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
