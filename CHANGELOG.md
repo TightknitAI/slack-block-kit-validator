@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.24](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.23...slack-block-kit-validator-v0.1.24) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** override cross-spawn to ^7.1.2 ([#143](https://github.com/TightknitAI/slack-block-kit-validator/issues/143)) ([de16e75](https://github.com/TightknitAI/slack-block-kit-validator/commit/de16e750f19acafc769db123ccb9b0416cb915e1))
+
 ## [0.1.23](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.22...slack-block-kit-validator-v0.1.23) (2026-11-12)
 
 
