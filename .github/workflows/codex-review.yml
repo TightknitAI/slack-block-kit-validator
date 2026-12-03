@@ -1,0 +1,54 @@
+name: Lontra AI Review
+
+# Calls the reviewer in TightknitAI/lontra; its README covers how a review runs and each input.
+# Run it by hand from Actions → Lontra AI Review → Run workflow, with a PR number.
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number to review
+        required: true
+        type: number
+
+permissions: {}
+
+jobs:
+  lontra:
+    # A push or a manual run cancels the review in progress; a person's comment waits for it.
+    # A comment the review ignores gets its own group, so it can't replace a review waiting in the PR's group.
+    concurrency:
+      group: >-
+        lontra-${{
+        (github.event_name != 'issue_comment' || (github.event.issue.pull_request && (github.event.comment.user.type == 'User' || contains(fromJSON('["polylane[bot]"]'), github.event.comment.user.login))))
+        && (github.event_name != 'pull_request_review_comment' || (github.event.comment.user.type == 'User' || contains(fromJSON('["polylane[bot]"]'), github.event.comment.user.login)))
+        && (github.event.pull_request.number || github.event.issue.number || inputs.pr_number)
+        || github.run_id }}
+      cancel-in-progress: ${{ !contains(fromJSON('["issue_comment", "pull_request_review_comment"]'), github.event_name) }}
+    uses: TightknitAI/lontra/.github/workflows/review.yml@413ec011ffa0605075f0aa3abaf52f4eeea9132b # v1.3.0
+    # The most any Lontra job gets; each job narrows its own.
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+    with:
+      runs_on: blacksmith-2vcpu-ubuntu-2404
+      # PRs here target main, so no base is skipped.
+      ignored_base_branches: '[]'
+      ignored_paths: |
+        CHANGELOG.md
+        pnpm-lock.yaml
+        src/precompiled-validators.js
+        src/precompiled-validators.d.ts
+        src/types.generated.ts
+      allow_bot_users: claude,polylane
+      # Keep in step with the bot list in concurrency.group above.
+      reply_bot_users: '["polylane[bot]"]'
+    secrets:
+      OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
