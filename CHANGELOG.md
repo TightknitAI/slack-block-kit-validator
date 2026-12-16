@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.25](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.24...slack-block-kit-validator-v0.1.25) (2026-12-16)
+
+
+### Features
+
+* **schema:** accept tag, citation, list_record and salesforce_data_field rich text leaves ([#148](https://github.com/TightknitAI/slack-block-kit-validator/issues/148)) ([bbd0a21](https://github.com/TightknitAI/slack-block-kit-validator/commit/bbd0a2170811e41d93b0bf94b7921b7a8587adea))
+
 ## [0.1.24](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.23...slack-block-kit-validator-v0.1.24) (2026-12-03)
 
 
