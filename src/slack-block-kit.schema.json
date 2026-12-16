@@ -1084,6 +1084,125 @@
       }
     },
 
+    "rich_text_tag_leaf": {
+      "description": "A colored tag (label pill).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "const": "tag" },
+        "text": { "type": "string", "minLength": 1 },
+        "color": {
+          "enum": ["gray", "brown", "purple", "indigo", "blue", "green", "yellow", "orange", "red"]
+        },
+        "style": { "$ref": "#/$defs/rich_text_style_object" }
+      }
+    },
+
+    "rich_text_citation_details": {
+      "description": "Source details for a citation, selected by citation_type.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["citation_type"],
+          "properties": {
+            "citation_type": { "const": "file" },
+            "file_id": { "type": "string" },
+            "descriptor": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["citation_type"],
+          "properties": {
+            "citation_type": { "const": "external" },
+            "app_name": { "type": "string" },
+            "app_icon_url": { "type": "string", "format": "uri" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["citation_type"],
+          "properties": {
+            "citation_type": { "const": "web" },
+            "display_name": { "type": "string" },
+            "title": { "type": "string" },
+            "snippet": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["citation_type"],
+          "properties": {
+            "citation_type": { "const": "message" },
+            "channel": { "type": "string" },
+            "message_ts": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["citation_type"],
+          "properties": {
+            "citation_type": { "const": "memory" },
+            "memory_id": { "type": "string" }
+          }
+        }
+      ]
+    },
+
+    "rich_text_citation_leaf": {
+      "description": "A numbered citation marker linking to its source. index is optional here because @slack/types marks it optional, although the docs list it as required.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url", "text", "details"],
+      "properties": {
+        "type": { "const": "citation" },
+        "url": { "type": "string", "format": "uri" },
+        "text": { "type": "string" },
+        "index": { "type": "integer", "minimum": 0 },
+        "details": { "$ref": "#/$defs/rich_text_citation_details" },
+        "from_llm": { "type": "boolean" },
+        "is_slack_url": { "type": "boolean" },
+        "style": { "$ref": "#/$defs/rich_text_style_object" }
+      }
+    },
+
+    "rich_text_list_record_leaf": {
+      "description": "A link to a Slack List record.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "file_id"],
+      "properties": {
+        "type": { "const": "list_record" },
+        "file_id": { "type": "string", "minLength": 1 },
+        "record_id": { "type": "string" },
+        "view_id": { "type": "string" },
+        "text": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "style": { "$ref": "#/$defs/rich_text_style_object" }
+      }
+    },
+
+    "rich_text_salesforce_data_field_leaf": {
+      "description": "A field from a Salesforce record. Slack resolves the value; the payload carries only the record ID and field name.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "salesforce_record_id"],
+      "properties": {
+        "type": { "const": "salesforce_data_field" },
+        "salesforce_record_id": { "type": "string", "minLength": 1 },
+        "salesforce_field_label": { "type": "string" },
+        "salesforce_field_api_name": { "type": "string" },
+        "salesforce_include_field_label": { "type": "boolean" },
+        "style": { "$ref": "#/$defs/rich_text_style_object" }
+      }
+    },
+
     "rich_text_attachment_mention_leaf": {
       "description": "A link to an app attachment or Work Object entity.",
       "type": "object",
@@ -1107,7 +1226,7 @@
     },
 
     "rich_text_leaf": {
-      "description": "Any of the 15 rich-text leaf element kinds.",
+      "description": "Any of the 19 rich-text leaf element kinds.",
       "oneOf": [
         { "$ref": "#/$defs/rich_text_text_leaf" },
         { "$ref": "#/$defs/rich_text_link_leaf" },
@@ -1123,7 +1242,11 @@
         { "$ref": "#/$defs/rich_text_workflow_mention_leaf" },
         { "$ref": "#/$defs/rich_text_canvas_leaf" },
         { "$ref": "#/$defs/rich_text_file_leaf" },
-        { "$ref": "#/$defs/rich_text_attachment_mention_leaf" }
+        { "$ref": "#/$defs/rich_text_attachment_mention_leaf" },
+        { "$ref": "#/$defs/rich_text_tag_leaf" },
+        { "$ref": "#/$defs/rich_text_citation_leaf" },
+        { "$ref": "#/$defs/rich_text_list_record_leaf" },
+        { "$ref": "#/$defs/rich_text_salesforce_data_field_leaf" }
       ]
     },
 

@@ -315,7 +315,7 @@ export type RichTextContainerElement =
   | RichTextPreformattedElement
   | RichTextQuoteElement;
 /**
- * Any of the 15 rich-text leaf element kinds.
+ * Any of the 19 rich-text leaf element kinds.
  */
 export type RichTextLeaf =
   | RichTextTextLeaf
@@ -332,7 +332,40 @@ export type RichTextLeaf =
   | RichTextWorkflowMentionLeaf
   | RichTextCanvasLeaf
   | RichTextFileLeaf
-  | RichTextAttachmentMentionLeaf;
+  | RichTextAttachmentMentionLeaf
+  | RichTextTagLeaf
+  | RichTextCitationLeaf
+  | RichTextListRecordLeaf
+  | RichTextSalesforceDataFieldLeaf;
+/**
+ * Source details for a citation, selected by citation_type.
+ */
+export type RichTextCitationDetails =
+  | {
+      citation_type: "file";
+      file_id?: string;
+      descriptor?: string;
+    }
+  | {
+      citation_type: "external";
+      app_name?: string;
+      app_icon_url?: string;
+    }
+  | {
+      citation_type: "web";
+      display_name?: string;
+      title?: string;
+      snippet?: string;
+    }
+  | {
+      citation_type: "message";
+      channel?: string;
+      message_ts?: string;
+    }
+  | {
+      citation_type: "memory";
+      memory_id?: string;
+    };
 /**
  * Must have text or fields (or both).
  */
@@ -1638,6 +1671,51 @@ export interface RichTextAttachmentMentionLeaf {
   icon_name?: string;
   reference_object_type?: string;
   product_name?: string;
+  style?: RichTextStyleObject;
+}
+/**
+ * A colored tag (label pill).
+ */
+export interface RichTextTagLeaf {
+  type: "tag";
+  text: string;
+  color?: "gray" | "brown" | "purple" | "indigo" | "blue" | "green" | "yellow" | "orange" | "red";
+  style?: RichTextStyleObject;
+}
+/**
+ * A numbered citation marker linking to its source. index is optional here because @slack/types marks it optional, although the docs list it as required.
+ */
+export interface RichTextCitationLeaf {
+  type: "citation";
+  url: string;
+  text: string;
+  index?: number;
+  details: RichTextCitationDetails;
+  from_llm?: boolean;
+  is_slack_url?: boolean;
+  style?: RichTextStyleObject;
+}
+/**
+ * A link to a Slack List record.
+ */
+export interface RichTextListRecordLeaf {
+  type: "list_record";
+  file_id: string;
+  record_id?: string;
+  view_id?: string;
+  text?: string;
+  url?: string;
+  style?: RichTextStyleObject;
+}
+/**
+ * A field from a Salesforce record. Slack resolves the value; the payload carries only the record ID and field name.
+ */
+export interface RichTextSalesforceDataFieldLeaf {
+  type: "salesforce_data_field";
+  salesforce_record_id: string;
+  salesforce_field_label?: string;
+  salesforce_field_api_name?: string;
+  salesforce_include_field_label?: boolean;
   style?: RichTextStyleObject;
 }
 export interface RichTextListElement {
