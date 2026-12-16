@@ -292,6 +292,168 @@ describe("rich text", () => {
     });
   });
 
+  describe("leaf: tag", () => {
+    const validate = compileDef("rich_text_tag_leaf");
+
+    it("accepts text with a color and style", () => {
+      expect(validate({ type: "tag", text: "Done", color: "green", style: { bold: true } })).toBe(true);
+    });
+
+    it("accepts text without a color", () => {
+      expect(validate({ type: "tag", text: "Draft" })).toBe(true);
+    });
+
+    it("accepts every documented color", () => {
+      for (const color of ["gray", "brown", "purple", "indigo", "blue", "green", "yellow", "orange", "red"]) {
+        expect(validate({ type: "tag", text: "x", color })).toBe(true);
+      }
+    });
+
+    it("rejects an unknown color", () => {
+      expect(validate({ type: "tag", text: "x", color: "pink" })).toBe(false);
+    });
+
+    it("rejects missing text", () => {
+      expect(validate({ type: "tag", color: "red" })).toBe(false);
+    });
+  });
+
+  describe("leaf: citation", () => {
+    const validate = compileDef("rich_text_citation_leaf");
+
+    it("accepts every documented field", () => {
+      expect(
+        validate({
+          type: "citation",
+          url: "https://example.com/report",
+          text: "Q4 report",
+          index: 1,
+          from_llm: true,
+          is_slack_url: false,
+          details: { citation_type: "web", display_name: "Example", title: "Q4 report", snippet: "Revenue grew" },
+        }),
+      ).toBe(true);
+    });
+
+    it("accepts a citation without index (optional in @slack/types)", () => {
+      expect(
+        validate({
+          type: "citation",
+          url: "https://e.slack.com/archives/C123/p1700000000000100",
+          text: "Thread",
+          details: { citation_type: "message", channel: "C123", message_ts: "1700000000.000100" },
+        }),
+      ).toBe(true);
+    });
+
+    it("accepts each citation_type", () => {
+      const details = [
+        { citation_type: "file", file_id: "F123", descriptor: "Canvas" },
+        { citation_type: "external", app_name: "Drive", app_icon_url: "https://example.com/icon.png" },
+        { citation_type: "web" },
+        { citation_type: "message", channel: "C123" },
+        { citation_type: "memory", memory_id: "M123" },
+      ];
+      for (const d of details) {
+        expect(validate({ type: "citation", url: "https://example.com", text: "x", details: d })).toBe(true);
+      }
+    });
+
+    it("rejects missing details", () => {
+      expect(validate({ type: "citation", url: "https://example.com", text: "x" })).toBe(false);
+    });
+
+    it("rejects an unknown citation_type", () => {
+      expect(
+        validate({ type: "citation", url: "https://example.com", text: "x", details: { citation_type: "book" } }),
+      ).toBe(false);
+    });
+
+    it("rejects fields from another citation_type", () => {
+      expect(
+        validate({
+          type: "citation",
+          url: "https://example.com",
+          text: "x",
+          details: { citation_type: "web", memory_id: "M123" },
+        }),
+      ).toBe(false);
+    });
+  });
+
+  describe("leaf: list_record", () => {
+    const validate = compileDef("rich_text_list_record_leaf");
+
+    it("accepts every documented field", () => {
+      expect(
+        validate({
+          type: "list_record",
+          file_id: "F123ABC",
+          record_id: "Rec123",
+          view_id: "View123",
+          text: "Launch checklist",
+          url: "https://e.slack.com/lists/T123/F123ABC",
+          style: { bold: true },
+        }),
+      ).toBe(true);
+    });
+
+    it("rejects missing file_id", () => {
+      expect(validate({ type: "list_record", text: "Launch checklist" })).toBe(false);
+    });
+  });
+
+  describe("leaf: salesforce_data_field", () => {
+    const validate = compileDef("rich_text_salesforce_data_field_leaf");
+
+    it("accepts every documented field", () => {
+      expect(
+        validate({
+          type: "salesforce_data_field",
+          salesforce_record_id: "001xx000003DGb2AAG",
+          salesforce_field_label: "Amount",
+          salesforce_field_api_name: "Amount",
+          salesforce_include_field_label: true,
+          style: { italic: true },
+        }),
+      ).toBe(true);
+    });
+
+    it("accepts only a record ID", () => {
+      expect(validate({ type: "salesforce_data_field", salesforce_record_id: "001xx000003DGb2AAG" })).toBe(true);
+    });
+
+    it("rejects missing salesforce_record_id", () => {
+      expect(validate({ type: "salesforce_data_field", salesforce_field_label: "Amount" })).toBe(false);
+    });
+  });
+
+  describe("rich_text_section_element with the new leaves", () => {
+    const validate = compileDef("rich_text_section_element");
+
+    it("accepts tag, citation, file, list_record and salesforce_data_field side by side", () => {
+      expect(
+        validate({
+          type: "rich_text_section",
+          elements: [
+            { type: "text", text: "Status: " },
+            { type: "tag", text: "Shipped", color: "green" },
+            {
+              type: "citation",
+              url: "https://example.com",
+              text: "Source",
+              index: 1,
+              details: { citation_type: "web" },
+            },
+            { type: "file", file_id: "F1" },
+            { type: "list_record", file_id: "F2" },
+            { type: "salesforce_data_field", salesforce_record_id: "001xx000003DGb2AAG" },
+          ],
+        }),
+      ).toBe(true);
+    });
+  });
+
   describe("leaf: attachment_mention", () => {
     const validate = compileDef("rich_text_attachment_mention_leaf");
 
