@@ -1976,6 +1976,7 @@
     "question_answer": {
       "description": "Slack's record of the answer to one question, returned by conversations.history and sent back unchanged in chat.update. Slack documents the key names only, so header, selected_options, other_text and any further keys are not constrained.",
       "type": "object",
+      "additionalProperties": true,
       "required": ["question", "answer"],
       "properties": {
         "question": { "type": "string" },

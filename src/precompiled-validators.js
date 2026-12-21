@@ -18801,7 +18801,7 @@ function validate531(data, { instancePath = "", parentData, parentDataProperty, 
   validate531.errors = vErrors;
   return errors === 0;
 }
-validate531.evaluated = { "props": { "question": true, "answer": true }, "dynamicProps": false, "dynamicItems": false };
+validate531.evaluated = { "props": true, "dynamicProps": false, "dynamicItems": false };
 function validate526(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
   let vErrors = null;
   let errors = 0;

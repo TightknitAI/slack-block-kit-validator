@@ -3898,6 +3898,7 @@ export interface QuestionOption {
 export interface QuestionAnswer {
   question: string;
   answer: string;
+  [k: string]: unknown | undefined;
 }
 /**
  * Standalone task_card block (also embeddable inline within plan_block).
