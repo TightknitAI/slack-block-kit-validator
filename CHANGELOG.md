@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.26](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.25...slack-block-kit-validator-v0.1.26) (2026-12-21)
+
+
+### Features
+
+* **schema:** accept the question block ([#158](https://github.com/TightknitAI/slack-block-kit-validator/issues/158)) ([688d922](https://github.com/TightknitAI/slack-block-kit-validator/commit/688d9229db6017fdc15e93f4f3a800dbb141a57f))
+
+
+### Bug Fixes
+
+* **deps:** raise @hono/node-server and postal-mime override floors ([#155](https://github.com/TightknitAI/slack-block-kit-validator/issues/155)) ([3d96cb1](https://github.com/TightknitAI/slack-block-kit-validator/commit/3d96cb1e80d32be4bf83ecce308dfcba86dff680))
+* **deps:** raise hono, undici and js-yaml override floors ([#153](https://github.com/TightknitAI/slack-block-kit-validator/issues/153)) ([f9397f6](https://github.com/TightknitAI/slack-block-kit-validator/commit/f9397f667c479b73f3e3f426e8148d6f79b44db2))
+
 ## [0.1.25](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.24...slack-block-kit-validator-v0.1.25) (2026-12-16)
 
 
