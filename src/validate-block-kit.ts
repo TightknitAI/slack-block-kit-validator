@@ -6,6 +6,7 @@ import { checkDataVisualizationMax } from "./helpers/check-data-visualization-ma
 import { checkFocusOnLoadUniqueness } from "./helpers/check-focus-on-load-uniqueness.js";
 import { checkLayoutRules } from "./helpers/check-layout-rules.js";
 import { checkNumberInputBounds } from "./helpers/check-number-input-bounds.js";
+import { checkQuestionUniqueness } from "./helpers/check-question-uniqueness.js";
 import { checkResponseUrlEnabledContext } from "./helpers/check-response-url-enabled-context.js";
 import { checkSinglePlanBlock } from "./helpers/check-single-plan-block.js";
 import { checkSingleTableBlock } from "./helpers/check-single-table-block.js";
@@ -208,6 +209,7 @@ export function validateBlockKit(input: unknown, options: ValidateBlockKitOption
   pushAll(errors, checkSinglePlanBlock(blocks));
   pushAll(errors, checkDataVisualizationMax(blocks));
   pushAll(errors, checkDataVisualizationConsistency(blocks));
+  pushAll(errors, checkQuestionUniqueness(blocks));
   pushAll(errors, checkCardActionsMax(blocks));
   pushAll(errors, checkLayoutRules(blocks));
   pushAll(errors, checkFocusOnLoadUniqueness(blocks));

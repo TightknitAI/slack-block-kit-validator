@@ -29,6 +29,7 @@ export type Block =
   | LayoutBlock
   | MarkdownBlock
   | PlanBlock
+  | QuestionBlock
   | RichTextBlock
   | SectionBlock
   | TableBlock
@@ -3737,6 +3738,167 @@ export interface UrlSourceElement {
   type: "url";
   url: string;
   text: string;
+}
+/**
+ * Asks the user one or more multiple-choice questions and submits every answer at once. Messages only (https://docs.slack.dev/reference/block-kit/blocks/question-block). Question text and headers must be unique within the block (enforced via the checkQuestionUniqueness helper). Slack sets submitted, answers, answered_by and fallback; an app sends submitted and answers back unchanged when it updates an answered message, and Slack ignores the other two.
+ */
+export interface QuestionBlock {
+  type: "question";
+  /**
+   * @minItems 1
+   * @maxItems 10
+   */
+  questions:
+    | [QuestionItem]
+    | [QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+      ]
+    | [
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+      ];
+  submitted?: boolean;
+  /**
+   * @maxItems 10
+   */
+  answers?:
+    | []
+    | [QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+      ]
+    | [
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+      ]
+    | [
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+      ];
+  answered_by?: string;
+  fallback?: {
+    [k: string]: unknown | undefined;
+  }[];
+  block_id?: BlockId;
+}
+/**
+ * One question in a question block. Slack adds an "Other" option to every question. Option labels must be unique within the question (enforced via the checkQuestionUniqueness helper).
+ */
+export interface QuestionItem {
+  question: string;
+  header: string;
+  /**
+   * @minItems 2
+   * @maxItems 10
+   */
+  options:
+    | [QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption]
+    | [
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+      ]
+    | [
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+      ]
+    | [
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+      ];
+  multi_select?: boolean;
+}
+/**
+ * One choice in a question block's question. preview is shown in a code-style panel while the option is selected.
+ */
+export interface QuestionOption {
+  label: string;
+  description?: string;
+  preview?: string;
+}
+/**
+ * Slack's record of the answer to one question, returned by conversations.history and sent back unchanged in chat.update. Slack documents the key names only, so header, selected_options, other_text and any further keys are not constrained.
+ */
+export interface QuestionAnswer {
+  question: string;
+  answer: string;
+  [k: string]: unknown | undefined;
 }
 /**
  * Standalone task_card block (also embeddable inline within plan_block).

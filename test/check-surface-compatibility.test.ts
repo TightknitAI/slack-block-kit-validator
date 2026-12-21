@@ -75,6 +75,13 @@ describe("checkSurfaceCompatibility", () => {
     expect(checkSurfaceCompatibility(blocks, "modal")).toHaveLength(3);
   });
 
+  it("allows question blocks on messages only", () => {
+    const blocks = [{ type: "question" }];
+    expect(checkSurfaceCompatibility(blocks, "message")).toEqual([]);
+    expect(checkSurfaceCompatibility(blocks, "modal")).toHaveLength(1);
+    expect(checkSurfaceCompatibility(blocks, "home")).toHaveLength(1);
+  });
+
   it("allows message-specific blocks (markdown, plan, table, task_card, context_actions, data_visualization, container) on messages", () => {
     const blocks = [
       { type: "markdown" },

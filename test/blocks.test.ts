@@ -231,6 +231,84 @@ describe("blocks", () => {
     });
   });
 
+  describe("question_block", () => {
+    const validate = compileDef("question_block");
+    const question = {
+      question: "Where should I deploy this build?",
+      header: "Environment",
+      options: [{ label: "Staging" }, { label: "Production" }],
+    };
+    const minimal = { type: "question", questions: [question] };
+    const withQuestion = (fields: object) => ({ type: "question", questions: [{ ...question, ...fields }] });
+
+    it("accepts the required fields only", () => {
+      expect(validate(minimal)).toBe(true);
+    });
+
+    it("accepts multi_select, option descriptions and previews", () => {
+      const options = [
+        { label: "Staging", description: "For QA", preview: "slack deploy --env staging" },
+        { label: "Production" },
+      ];
+      expect(validate({ ...withQuestion({ multi_select: true, options }), block_id: "deploy_questions" })).toBe(true);
+    });
+
+    it("accepts an answered block read back from Slack", () => {
+      expect(
+        validate({
+          ...minimal,
+          submitted: true,
+          answered_by: "U12345678",
+          answers: [
+            {
+              question: question.question,
+              answer: "",
+              header: "Environment",
+              selected_options: [],
+              other_text: null,
+            },
+          ],
+          fallback: [{ type: "section", text: { type: "mrkdwn", text: "Skipped" } }],
+        }),
+      ).toBe(true);
+    });
+
+    it("rejects a missing question, header or options", () => {
+      for (const key of ["question", "header", "options"] as const) {
+        const { [key]: _omitted, ...rest } = question;
+        expect(validate({ type: "question", questions: [rest] })).toBe(false);
+      }
+    });
+
+    it("requires 1-10 questions and 2-10 options", () => {
+      expect(validate({ type: "question", questions: [] })).toBe(false);
+      expect(validate({ type: "question", questions: Array(10).fill(question) })).toBe(true);
+      expect(validate({ type: "question", questions: Array(11).fill(question) })).toBe(false);
+      expect(validate(withQuestion({ options: [{ label: "Only" }] }))).toBe(false);
+      expect(validate(withQuestion({ options: Array(10).fill({ label: "L" }) }))).toBe(true);
+      expect(validate(withQuestion({ options: Array(11).fill({ label: "L" }) }))).toBe(false);
+    });
+
+    it("enforces every text limit", () => {
+      const option = (fields: object) => withQuestion({ options: [{ label: "A", ...fields }, { label: "B" }] });
+      const limits: [(text: string) => unknown, number][] = [
+        [(text) => withQuestion({ question: text }), 500],
+        [(text) => withQuestion({ header: text }), 30],
+        [(label) => option({ label }), 75],
+        [(description) => option({ description }), 200],
+        [(preview) => option({ preview }), 2000],
+      ];
+      for (const [build, max] of limits) {
+        expect(validate(build("x".repeat(max)))).toBe(true);
+        expect(validate(build("x".repeat(max + 1)))).toBe(false);
+      }
+    });
+
+    it("rejects text objects in place of strings", () => {
+      expect(validate(withQuestion({ header: { type: "plain_text", text: "Environment" } }))).toBe(false);
+    });
+  });
+
   describe("layout_block", () => {
     const validate = compileDef("layout_block");
     const section = (text: string) => ({ type: "section", text: { type: "mrkdwn", text } });
