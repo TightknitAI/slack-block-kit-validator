@@ -387,6 +387,13 @@ describe("block elements", () => {
       expect(validate({ type: "static_select" })).toBe(false);
     });
 
+    it("accepts a boolean show_search_input only", () => {
+      const select = { type: "static_select", options: [plainOption("a")] };
+      expect(validate({ ...select, show_search_input: true })).toBe(true);
+      expect(validate({ ...select, show_search_input: false })).toBe(true);
+      expect(validate({ ...select, show_search_input: "true" })).toBe(false);
+    });
+
     it("rejects >100 options", () => {
       expect(
         validate({
@@ -471,6 +478,12 @@ describe("block elements", () => {
 
   describe("multi_static_select_element", () => {
     const validate = compileDef("multi_static_select_element");
+
+    it("rejects show_search_input, which only static_select has", () => {
+      expect(validate({ type: "multi_static_select", options: [plainOption("a")], show_search_input: true })).toBe(
+        false,
+      );
+    });
 
     it("accepts max_selected_items >= 1", () => {
       expect(

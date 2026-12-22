@@ -98,6 +98,7 @@ describe("blocks", () => {
           title: { type: "plain_text", text: "T" },
           subtitle: { type: "plain_text", text: "S" },
           body: { type: "mrkdwn", text: "B" },
+          subtext: { type: "plain_text", text: "12 people accepted" },
           actions: [button],
         }),
       ).toBe(true);
@@ -123,6 +124,20 @@ describe("blocks", () => {
           body: { type: "mrkdwn", text: "x".repeat(201) },
         }),
       ).toBe(false);
+    });
+
+    it("accepts a mrkdwn subtext of 200 chars and rejects 201", () => {
+      const card = (length: number) => ({
+        type: "card",
+        title: { type: "plain_text", text: "T" },
+        subtext: { type: "mrkdwn", text: "x".repeat(length) },
+      });
+      expect(validate(card(200))).toBe(true);
+      expect(validate(card(201))).toBe(false);
+    });
+
+    it("rejects a card with only a subtext", () => {
+      expect(validate({ type: "card", subtext: { type: "plain_text", text: "S" } })).toBe(false);
     });
 
     it("accepts up to 2 action buttons", () => {
