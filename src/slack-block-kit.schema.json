@@ -152,6 +152,74 @@
       }
     },
 
+    "slack_icon_object": {
+      "description": "One of Slack's built-in icons (https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "const": "icon" },
+        "name": {
+          "enum": [
+            "archive",
+            "book",
+            "bookmark",
+            "bot",
+            "bug",
+            "calendar",
+            "call",
+            "caret-left",
+            "caret-right",
+            "check",
+            "clipboard",
+            "code",
+            "comment",
+            "compass",
+            "copy",
+            "cube",
+            "download",
+            "edit",
+            "email",
+            "eye-closed",
+            "eye-open",
+            "file",
+            "flag",
+            "folder",
+            "gear",
+            "globe",
+            "heart",
+            "help",
+            "image",
+            "info",
+            "key",
+            "lightbulb",
+            "link",
+            "map",
+            "mobile",
+            "new-window",
+            "pin",
+            "plus",
+            "refine",
+            "refresh",
+            "rocket",
+            "save",
+            "screen",
+            "share",
+            "sparkle",
+            "star",
+            "star-filled",
+            "tag",
+            "thumbs-down",
+            "thumbs-up",
+            "trash",
+            "upload",
+            "user",
+            "warning"
+          ]
+        }
+      }
+    },
+
     "slack_file_object": {
       "description": "Reference to a Slack file. Exactly one of url or id must be provided. Supported file types: png, jpg, jpeg, gif.",
       "type": "object",
@@ -1386,7 +1454,7 @@
     },
 
     "card_block": {
-      "description": "At least one of hero_image, title, actions, or body is required.",
+      "description": "At least one of hero_image, title, actions, or body is required. icon and slack_icon can't both be set.",
       "type": "object",
       "additionalProperties": false,
       "required": ["type"],
@@ -1396,11 +1464,13 @@
         { "required": ["actions"] },
         { "required": ["body"] }
       ],
+      "not": { "required": ["icon", "slack_icon"] },
       "properties": {
         "type": { "const": "card" },
         "block_id": { "$ref": "#/$defs/block_id" },
         "hero_image": { "$ref": "#/$defs/image_element" },
         "icon": { "$ref": "#/$defs/image_element" },
+        "slack_icon": { "$ref": "#/$defs/slack_icon_object" },
         "title": {
           "allOf": [{ "$ref": "#/$defs/text_object" }, { "properties": { "text": { "maxLength": 150 } } }]
         },
@@ -1416,7 +1486,7 @@
         "actions": {
           "type": "array",
           "minItems": 1,
-          "maxItems": 2,
+          "maxItems": 3,
           "items": { "$ref": "#/$defs/button_element" }
         }
       }

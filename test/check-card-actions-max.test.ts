@@ -1,4 +1,4 @@
-import { CARD_ACTIONS_MAX, checkCardActionsMax } from "../src/helpers/check-card-actions-max";
+import { checkCardActionsMax } from "../src/helpers/check-card-actions-max";
 
 const button = (id: string) => ({
   type: "button",
@@ -19,15 +19,15 @@ describe("checkCardActionsMax", () => {
     expect(checkCardActionsMax([{ type: "card", actions: [button("a")] }])).toEqual([]);
   });
 
-  it(`accepts a card with exactly ${CARD_ACTIONS_MAX} action buttons`, () => {
-    expect(checkCardActionsMax([{ type: "card", actions: [button("a"), button("b")] }])).toEqual([]);
+  it("accepts a card with 3 action buttons", () => {
+    expect(checkCardActionsMax([{ type: "card", actions: [button("a"), button("b"), button("c")] }])).toEqual([]);
   });
 
-  it(`flags a card with more than ${CARD_ACTIONS_MAX} action buttons`, () => {
-    const errors = checkCardActionsMax([{ type: "card", actions: [button("a"), button("b"), button("c")] }]);
-    expect(errors).toHaveLength(1);
-    expect(errors[0]).toContain("blocks[0].actions");
-    expect(errors[0]).toContain("3");
+  it("flags a card with 4 action buttons", () => {
+    const errors = checkCardActionsMax([
+      { type: "card", actions: [button("a"), button("b"), button("c"), button("d")] },
+    ]);
+    expect(errors).toEqual(["blocks[0].actions card blocks allow at most 3 action buttons — found 4"]);
   });
 
   it("flags each offending card independently", () => {
@@ -36,9 +36,9 @@ describe("checkCardActionsMax", () => {
       { type: "section" },
       {
         type: "card",
-        actions: [button("a"), button("b"), button("c"), button("d")],
+        actions: [button("a"), button("b"), button("c"), button("d"), button("e")],
       },
-      { type: "card", actions: [button("a"), button("b"), button("c")] },
+      { type: "card", actions: [button("a"), button("b"), button("c"), button("d")] },
     ]);
     expect(errors).toHaveLength(2);
     expect(errors[0]).toContain("blocks[2].actions");
