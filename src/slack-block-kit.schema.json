@@ -528,7 +528,8 @@
         "initial_option": { "$ref": "#/$defs/option_object_plain_text" },
         "confirm": { "$ref": "#/$defs/confirm_object" },
         "focus_on_load": { "type": "boolean" },
-        "placeholder": { "$ref": "#/$defs/placeholder_object" }
+        "placeholder": { "$ref": "#/$defs/placeholder_object" },
+        "show_search_input": { "type": "boolean" }
       }
     },
 
@@ -1407,6 +1408,9 @@
           "allOf": [{ "$ref": "#/$defs/text_object" }, { "properties": { "text": { "maxLength": 150 } } }]
         },
         "body": {
+          "allOf": [{ "$ref": "#/$defs/text_object" }, { "properties": { "text": { "maxLength": 200 } } }]
+        },
+        "subtext": {
           "allOf": [{ "$ref": "#/$defs/text_object" }, { "properties": { "text": { "maxLength": 200 } } }]
         },
         "actions": {

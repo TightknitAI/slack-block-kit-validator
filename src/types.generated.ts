@@ -78,6 +78,7 @@ export type StaticSelectElement = {
   confirm?: ConfirmObject;
   focus_on_load?: boolean;
   placeholder?: PlaceholderObject;
+  show_search_input?: boolean;
 } & StaticSelectElement1 & {
     type: "static_select";
     action_id?: ActionId;
@@ -95,6 +96,7 @@ export type StaticSelectElement = {
     confirm?: ConfirmObject;
     focus_on_load?: boolean;
     placeholder?: PlaceholderObject;
+    show_search_input?: boolean;
   } & StaticSelectElement1 & {
     type: "static_select";
     action_id?: ActionId;
@@ -112,6 +114,7 @@ export type StaticSelectElement = {
     confirm?: ConfirmObject;
     focus_on_load?: boolean;
     placeholder?: PlaceholderObject;
+    show_search_input?: boolean;
   } & StaticSelectElement1;
 export type StaticSelectElement1 =
   | {
@@ -562,6 +565,7 @@ export type CardBlock = CardBlock1 & {
   title?: TextObject;
   subtitle?: TextObject;
   body?: TextObject;
+  subtext?: TextObject;
   /**
    * @minItems 1
    * @maxItems 2
@@ -575,6 +579,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -588,6 +593,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -601,6 +607,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -614,6 +621,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -627,6 +635,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -640,6 +649,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -653,6 +663,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -666,6 +677,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -679,6 +691,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -692,6 +705,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
@@ -705,6 +719,7 @@ export type CardBlock = CardBlock1 & {
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
      * @maxItems 2
