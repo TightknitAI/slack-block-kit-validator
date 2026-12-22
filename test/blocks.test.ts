@@ -136,33 +136,40 @@ describe("blocks", () => {
       expect(validate(card(201))).toBe(false);
     });
 
-    it("rejects a card with only a subtext", () => {
-      expect(validate({ type: "card", subtext: { type: "plain_text", text: "S" } })).toBe(false);
+    it("accepts a slack_icon with a documented name", () => {
+      const card = (slack_icon: unknown) => ({ type: "card", title: { type: "plain_text", text: "T" }, slack_icon });
+      expect(validate(card({ type: "icon", name: "calendar" }))).toBe(true);
+      expect(validate(card({ type: "icon", name: "not-an-icon" }))).toBe(false);
+      expect(validate(card({ type: "icon" }))).toBe(false);
+      expect(validate(card({ name: "calendar" }))).toBe(false);
     });
 
-    it("accepts up to 2 action buttons", () => {
+    it("rejects a card with both icon and slack_icon", () => {
       expect(
         validate({
           type: "card",
-          actions: [
-            { ...button, action_id: "btn_a" },
-            { ...button, action_id: "btn_b" },
-          ],
-        }),
-      ).toBe(true);
-    });
-
-    it("rejects more than 2 action buttons", () => {
-      expect(
-        validate({
-          type: "card",
-          actions: [
-            { ...button, action_id: "btn_a" },
-            { ...button, action_id: "btn_b" },
-            { ...button, action_id: "btn_c" },
-          ],
+          title: { type: "plain_text", text: "T" },
+          icon: { type: "image", image_url: "https://e.com/i.png", alt_text: "i" },
+          slack_icon: { type: "icon", name: "calendar" },
         }),
       ).toBe(false);
+    });
+
+    it("rejects a card with only a slack_icon", () => {
+      expect(validate({ type: "card", slack_icon: { type: "icon", name: "calendar" } })).toBe(false);
+    });
+
+    it("accepts 3 buttons and rejects 4", () => {
+      const card = (count: number) => ({
+        type: "card",
+        actions: Array.from({ length: count }, (_, i) => ({ ...button, action_id: `a${i}` })),
+      });
+      expect(validate(card(3))).toBe(true);
+      expect(validate(card(4))).toBe(false);
+    });
+
+    it("rejects a card with only a subtext", () => {
+      expect(validate({ type: "card", subtext: { type: "plain_text", text: "S" } })).toBe(false);
     });
   });
 
