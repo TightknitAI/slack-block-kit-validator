@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.28](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.27...slack-block-kit-validator-v0.1.28) (2026-12-22)
+
+
+### Features
+
+* **schema:** accept card slack_icon and a third card button (ENG-8033) ([#161](https://github.com/TightknitAI/slack-block-kit-validator/issues/161)) ([6fd125b](https://github.com/TightknitAI/slack-block-kit-validator/commit/6fd125b70bd98ceebc4411d1d3696e4536544516))
+
 ## [0.1.27](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.26...slack-block-kit-validator-v0.1.27) (2026-12-22)
 
 
