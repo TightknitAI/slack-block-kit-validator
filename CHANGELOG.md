@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.27](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.26...slack-block-kit-validator-v0.1.27) (2026-12-22)
+
+
+### Features
+
+* **schema:** accept static_select show_search_input and card subtext (ENG-7956) ([#159](https://github.com/TightknitAI/slack-block-kit-validator/issues/159)) ([37f0a7e](https://github.com/TightknitAI/slack-block-kit-validator/commit/37f0a7ee564ecb88f51104be9ef89d97955a9027))
+
 ## [0.1.26](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.25...slack-block-kit-validator-v0.1.26) (2026-12-21)
 
 
