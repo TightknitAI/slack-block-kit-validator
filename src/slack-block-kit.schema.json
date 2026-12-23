@@ -152,6 +152,74 @@
       }
     },
 
+    "slack_icon_object": {
+      "description": "One of Slack's built-in icons (https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "const": "icon" },
+        "name": {
+          "enum": [
+            "archive",
+            "book",
+            "bookmark",
+            "bot",
+            "bug",
+            "calendar",
+            "call",
+            "caret-left",
+            "caret-right",
+            "check",
+            "clipboard",
+            "code",
+            "comment",
+            "compass",
+            "copy",
+            "cube",
+            "download",
+            "edit",
+            "email",
+            "eye-closed",
+            "eye-open",
+            "file",
+            "flag",
+            "folder",
+            "gear",
+            "globe",
+            "heart",
+            "help",
+            "image",
+            "info",
+            "key",
+            "lightbulb",
+            "link",
+            "map",
+            "mobile",
+            "new-window",
+            "pin",
+            "plus",
+            "refine",
+            "refresh",
+            "rocket",
+            "save",
+            "screen",
+            "share",
+            "sparkle",
+            "star",
+            "star-filled",
+            "tag",
+            "thumbs-down",
+            "thumbs-up",
+            "trash",
+            "upload",
+            "user",
+            "warning"
+          ]
+        }
+      }
+    },
+
     "slack_file_object": {
       "description": "Reference to a Slack file. Exactly one of url or id must be provided. Supported file types: png, jpg, jpeg, gif.",
       "type": "object",
@@ -528,7 +596,8 @@
         "initial_option": { "$ref": "#/$defs/option_object_plain_text" },
         "confirm": { "$ref": "#/$defs/confirm_object" },
         "focus_on_load": { "type": "boolean" },
-        "placeholder": { "$ref": "#/$defs/placeholder_object" }
+        "placeholder": { "$ref": "#/$defs/placeholder_object" },
+        "show_search_input": { "type": "boolean" }
       }
     },
 
@@ -1385,7 +1454,7 @@
     },
 
     "card_block": {
-      "description": "At least one of hero_image, title, actions, or body is required.",
+      "description": "At least one of hero_image, title, actions, or body is required. icon and slack_icon can't both be set.",
       "type": "object",
       "additionalProperties": false,
       "required": ["type"],
@@ -1395,11 +1464,13 @@
         { "required": ["actions"] },
         { "required": ["body"] }
       ],
+      "not": { "required": ["icon", "slack_icon"] },
       "properties": {
         "type": { "const": "card" },
         "block_id": { "$ref": "#/$defs/block_id" },
         "hero_image": { "$ref": "#/$defs/image_element" },
         "icon": { "$ref": "#/$defs/image_element" },
+        "slack_icon": { "$ref": "#/$defs/slack_icon_object" },
         "title": {
           "allOf": [{ "$ref": "#/$defs/text_object" }, { "properties": { "text": { "maxLength": 150 } } }]
         },
@@ -1409,10 +1480,13 @@
         "body": {
           "allOf": [{ "$ref": "#/$defs/text_object" }, { "properties": { "text": { "maxLength": 200 } } }]
         },
+        "subtext": {
+          "allOf": [{ "$ref": "#/$defs/text_object" }, { "properties": { "text": { "maxLength": 200 } } }]
+        },
         "actions": {
           "type": "array",
           "minItems": 1,
-          "maxItems": 2,
+          "maxItems": 3,
           "items": { "$ref": "#/$defs/button_element" }
         }
       }
@@ -1943,6 +2017,72 @@
       }
     },
 
+    "question_option": {
+      "description": "One choice in a question block's question. preview is shown in a code-style panel while the option is selected.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 75 },
+        "description": { "type": "string", "maxLength": 200 },
+        "preview": { "type": "string", "maxLength": 2000 }
+      }
+    },
+
+    "question_item": {
+      "description": "One question in a question block. Slack adds an \"Other\" option to every question. Option labels must be unique within the question (enforced via the checkQuestionUniqueness helper).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "header", "options"],
+      "properties": {
+        "question": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "header": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": { "$ref": "#/$defs/question_option" }
+        },
+        "multi_select": { "type": "boolean" }
+      }
+    },
+
+    "question_answer": {
+      "description": "Slack's record of the answer to one question, returned by conversations.history and sent back unchanged in chat.update. Slack documents the key names only, so header, selected_options, other_text and any further keys are not constrained.",
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["question", "answer"],
+      "properties": {
+        "question": { "type": "string" },
+        "answer": { "type": "string" }
+      }
+    },
+
+    "question_block": {
+      "description": "Asks the user one or more multiple-choice questions and submits every answer at once. Messages only (https://docs.slack.dev/reference/block-kit/blocks/question-block). Question text and headers must be unique within the block (enforced via the checkQuestionUniqueness helper). Slack sets submitted, answers, answered_by and fallback; an app sends submitted and answers back unchanged when it updates an answered message, and Slack ignores the other two.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "questions"],
+      "properties": {
+        "type": { "const": "question" },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": { "$ref": "#/$defs/question_item" }
+        },
+        "submitted": { "type": "boolean" },
+        "answers": {
+          "type": "array",
+          "maxItems": 10,
+          "items": { "$ref": "#/$defs/question_answer" }
+        },
+        "answered_by": { "type": "string" },
+        "fallback": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "block_id": { "$ref": "#/$defs/block_id" }
+      }
+    },
+
     "rich_text_block": {
       "type": "object",
       "additionalProperties": false,
@@ -2125,6 +2265,7 @@
         { "$ref": "#/$defs/layout_block" },
         { "$ref": "#/$defs/markdown_block" },
         { "$ref": "#/$defs/plan_block" },
+        { "$ref": "#/$defs/question_block" },
         { "$ref": "#/$defs/rich_text_block" },
         { "$ref": "#/$defs/section_block" },
         { "$ref": "#/$defs/table_block" },

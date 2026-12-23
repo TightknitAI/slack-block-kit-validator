@@ -52,6 +52,7 @@ const BLOCK_TYPE_TO_DEF: Readonly<Record<string, string>> = {
   layout: "layout_block",
   markdown: "markdown_block",
   plan: "plan_block",
+  question: "question_block",
   rich_text: "rich_text_block",
   section: "section_block",
   table: "table_block",

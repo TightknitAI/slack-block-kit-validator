@@ -29,6 +29,7 @@ export type Block =
   | LayoutBlock
   | MarkdownBlock
   | PlanBlock
+  | QuestionBlock
   | RichTextBlock
   | SectionBlock
   | TableBlock
@@ -77,6 +78,7 @@ export type StaticSelectElement = {
   confirm?: ConfirmObject;
   focus_on_load?: boolean;
   placeholder?: PlaceholderObject;
+  show_search_input?: boolean;
 } & StaticSelectElement1 & {
     type: "static_select";
     action_id?: ActionId;
@@ -94,6 +96,7 @@ export type StaticSelectElement = {
     confirm?: ConfirmObject;
     focus_on_load?: boolean;
     placeholder?: PlaceholderObject;
+    show_search_input?: boolean;
   } & StaticSelectElement1 & {
     type: "static_select";
     action_id?: ActionId;
@@ -111,6 +114,7 @@ export type StaticSelectElement = {
     confirm?: ConfirmObject;
     focus_on_load?: boolean;
     placeholder?: PlaceholderObject;
+    show_search_input?: boolean;
   } & StaticSelectElement1;
 export type StaticSelectElement1 =
   | {
@@ -551,164 +555,188 @@ export type TableColumnSetting = null | {
   is_wrapped?: boolean;
 };
 /**
- * At least one of hero_image, title, actions, or body is required.
+ * At least one of hero_image, title, actions, or body is required. icon and slack_icon can't both be set.
  */
 export type CardBlock = CardBlock1 & {
   type: "card";
   block_id?: BlockId;
   hero_image?: ImageElement;
   icon?: ImageElement;
+  slack_icon?: SlackIconObject;
   title?: TextObject;
   subtitle?: TextObject;
   body?: TextObject;
+  subtext?: TextObject;
   /**
    * @minItems 1
-   * @maxItems 2
+   * @maxItems 3
    */
-  actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+  actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
 } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   } & CardBlock1 & {
     type: "card";
     block_id?: BlockId;
     hero_image?: ImageElement;
     icon?: ImageElement;
+    slack_icon?: SlackIconObject;
     title?: TextObject;
     subtitle?: TextObject;
     body?: TextObject;
+    subtext?: TextObject;
     /**
      * @minItems 1
-     * @maxItems 2
+     * @maxItems 3
      */
-    actions?: [ButtonElement] | [ButtonElement, ButtonElement];
+    actions?: [ButtonElement] | [ButtonElement, ButtonElement] | [ButtonElement, ButtonElement, ButtonElement];
   };
 export type CardBlock1 =
   | {
@@ -2392,6 +2420,67 @@ export interface VideoBlock {
   title_url?: string;
   block_id?: BlockId;
 }
+/**
+ * One of Slack's built-in icons (https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object).
+ */
+export interface SlackIconObject {
+  type: "icon";
+  name:
+    | "archive"
+    | "book"
+    | "bookmark"
+    | "bot"
+    | "bug"
+    | "calendar"
+    | "call"
+    | "caret-left"
+    | "caret-right"
+    | "check"
+    | "clipboard"
+    | "code"
+    | "comment"
+    | "compass"
+    | "copy"
+    | "cube"
+    | "download"
+    | "edit"
+    | "email"
+    | "eye-closed"
+    | "eye-open"
+    | "file"
+    | "flag"
+    | "folder"
+    | "gear"
+    | "globe"
+    | "heart"
+    | "help"
+    | "image"
+    | "info"
+    | "key"
+    | "lightbulb"
+    | "link"
+    | "map"
+    | "mobile"
+    | "new-window"
+    | "pin"
+    | "plus"
+    | "refine"
+    | "refresh"
+    | "rocket"
+    | "save"
+    | "screen"
+    | "share"
+    | "sparkle"
+    | "star"
+    | "star-filled"
+    | "tag"
+    | "thumbs-down"
+    | "thumbs-up"
+    | "trash"
+    | "upload"
+    | "user"
+    | "warning";
+}
 export interface CarouselBlock {
   type: "carousel";
   /**
@@ -3737,6 +3826,167 @@ export interface UrlSourceElement {
   type: "url";
   url: string;
   text: string;
+}
+/**
+ * Asks the user one or more multiple-choice questions and submits every answer at once. Messages only (https://docs.slack.dev/reference/block-kit/blocks/question-block). Question text and headers must be unique within the block (enforced via the checkQuestionUniqueness helper). Slack sets submitted, answers, answered_by and fallback; an app sends submitted and answers back unchanged when it updates an answered message, and Slack ignores the other two.
+ */
+export interface QuestionBlock {
+  type: "question";
+  /**
+   * @minItems 1
+   * @maxItems 10
+   */
+  questions:
+    | [QuestionItem]
+    | [QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem, QuestionItem]
+    | [
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+      ]
+    | [
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+        QuestionItem,
+      ];
+  submitted?: boolean;
+  /**
+   * @maxItems 10
+   */
+  answers?:
+    | []
+    | [QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer, QuestionAnswer]
+    | [
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+      ]
+    | [
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+      ]
+    | [
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+        QuestionAnswer,
+      ];
+  answered_by?: string;
+  fallback?: {
+    [k: string]: unknown | undefined;
+  }[];
+  block_id?: BlockId;
+}
+/**
+ * One question in a question block. Slack adds an "Other" option to every question. Option labels must be unique within the question (enforced via the checkQuestionUniqueness helper).
+ */
+export interface QuestionItem {
+  question: string;
+  header: string;
+  /**
+   * @minItems 2
+   * @maxItems 10
+   */
+  options:
+    | [QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption]
+    | [QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption, QuestionOption]
+    | [
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+      ]
+    | [
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+      ]
+    | [
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+        QuestionOption,
+      ];
+  multi_select?: boolean;
+}
+/**
+ * One choice in a question block's question. preview is shown in a code-style panel while the option is selected.
+ */
+export interface QuestionOption {
+  label: string;
+  description?: string;
+  preview?: string;
+}
+/**
+ * Slack's record of the answer to one question, returned by conversations.history and sent back unchanged in chat.update. Slack documents the key names only, so header, selected_options, other_text and any further keys are not constrained.
+ */
+export interface QuestionAnswer {
+  question: string;
+  answer: string;
+  [k: string]: unknown | undefined;
 }
 /**
  * Standalone task_card block (also embeddable inline within plan_block).

@@ -1,12 +1,11 @@
 /**
  * Maximum number of action buttons allowed inside a single `card` block.
  */
-export const CARD_ACTIONS_MAX = 2;
+export const CARD_ACTIONS_MAX = 3;
 
 /**
  * Checks that every `card` block contains at most {@link CARD_ACTIONS_MAX}
- * action buttons. Slack's card surface only renders up to two action buttons
- * in the action row; additional buttons are clipped or rejected.
+ * action buttons, the limit in https://docs.slack.dev/reference/block-kit/blocks/card-block.
  * @param blocks - array of Block Kit blocks
  * @returns array of error messages (empty when no card exceeds the limit)
  */

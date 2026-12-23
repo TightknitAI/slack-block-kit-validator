@@ -37,6 +37,7 @@ const BLOCKS_NOT_ALLOWED_IN_MODAL = new Set([
   "file",
   "markdown",
   "plan",
+  "question",
   "table",
   "task_card",
 ]);
@@ -47,6 +48,7 @@ const BLOCKS_NOT_ALLOWED_IN_HOME = new Set([
   "file",
   "markdown",
   "plan",
+  "question",
   "table",
   "task_card",
 ]);
