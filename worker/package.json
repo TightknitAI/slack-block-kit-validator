@@ -18,7 +18,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
     "@tightknitai/slack-block-kit-validator": "workspace:*",
-    "agents": "^0.29.0",
+    "agents": "^0.37.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
