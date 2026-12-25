@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.29](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.28...slack-block-kit-validator-v0.1.29) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** raise the hono override floor to 4.13.28 (ENG-8052) ([#163](https://github.com/TightknitAI/slack-block-kit-validator/issues/163)) ([2d1f8e3](https://github.com/TightknitAI/slack-block-kit-validator/commit/2d1f8e3e6af03c6cd4ba53853e66c060f0d787e5))
+
 ## [0.1.28](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.27...slack-block-kit-validator-v0.1.28) (2026-12-22)
 
 
