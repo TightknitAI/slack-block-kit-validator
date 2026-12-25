@@ -19,8 +19,3 @@ packages:
 # Re-enable once the ecosystem catches up — tracked separately.
 blockExoticSubdeps: true
 minimumReleaseAge: 1440
-# hono@4.13.28: TEMPORARY exemption (added 2026-12-22, ENG-8052, Fencer VULN-2DA3,
-# approved by the CTO) for the security release published 2026-12-22T09:21Z.
-# Remove once it is past the 24h window. Keep entries scoped to an exact version.
-minimumReleaseAgeExclude:
-  - hono@4.13.28
