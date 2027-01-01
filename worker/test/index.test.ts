@@ -189,10 +189,7 @@ describe("POST /v1/validate", () => {
     expect(res.status).toBe(200);
   });
 
-  it("strips __proto__ / constructor / prototype keys via JSON.parse reviver", async () => {
-    // The validator itself also filters these, but this confirms the reviver
-    // runs at parse time. The polluted keys are silently dropped — the
-    // remaining payload (`input: VALID_BLOCKS`) still validates fine.
+  it("ignores __proto__ / constructor / prototype keys on the request envelope", async () => {
     const polluted = `{"__proto__": {"polluted": true}, "constructor": {"prototype": {"also": true}}, "input": ${JSON.stringify(VALID_BLOCKS)}}`;
     const res = await SELF.fetch(url("/v1/validate"), {
       method: "POST",
@@ -204,6 +201,18 @@ describe("POST /v1/validate", () => {
     expect(data.valid).toBe(true);
     // Confirm no global prototype pollution leaked into the test harness.
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+
+  it.each(["__proto__", "constructor", "prototype"])("rejects a block with an unknown %s key", async (key) => {
+    const res = await SELF.fetch(url("/v1/validate"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: `{"input":[{"type":"divider","${key}":{"a":1}}]}`,
+    });
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as { valid: boolean; errors: string[] };
+    expect(data.valid).toBe(false);
+    expect(data.errors).toEqual([`blocks[0]: unknown property '${key}'`]);
   });
 
   it("caps the errors array at 200 with errors_truncated flag set", async () => {

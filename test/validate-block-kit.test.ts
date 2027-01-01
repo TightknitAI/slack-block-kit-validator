@@ -411,9 +411,20 @@ describe("validateBlockKit", () => {
       expect(result.errors.some((e) => e.includes("column_settings") || e.includes("undefined"))).toBe(false);
     });
 
+    it.each(["__proto__", "constructor", "prototype"])("reports an unknown %s key instead of dropping it", (key) => {
+      const block = JSON.parse(`{"type":"divider","${key}":{"a":1}}`);
+      expect(validateBlockKit([block])).toEqual({
+        valid: false,
+        errors: [`blocks[0]: unknown property '${key}'`],
+      });
+
+      const text = JSON.parse(`{"type":"mrkdwn","text":"hi","${key}":{"a":1}}`);
+      expect(validateBlockKit([{ type: "section", text }]).valid).toBe(false);
+    });
+
     it("does not propagate prototype-pollution keys through normalization", () => {
       // A payload with `__proto__`, `constructor`, or `prototype` as an own
-      // key must not mutate `Object.prototype` — the walker should skip those
+      // key must not mutate `Object.prototype` — the walker should define those
       // keys instead of assigning them via bracket notation.
       const pollutedOption = JSON.parse(
         '{"text":{"type":"plain_text","text":"hi"},"value":"v","__proto__":{"polluted":"yes"}}',

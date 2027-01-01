@@ -124,15 +124,15 @@ const stripUndefined = (input: unknown, depth = 0): unknown => {
   if (input !== null && typeof input === "object") {
     const result: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
-      // Skip prototype-pollution vectors. A payload containing `__proto__`,
-      // `constructor`, or `prototype` as a key would otherwise be assigned
-      // via bracket notation into `result`, which can mutate the prototype
-      // chain instead of setting a regular property.
-      if (key === "__proto__" || key === "constructor" || key === "prototype") {
-        continue;
-      }
       if (value !== undefined) {
-        result[key] = stripUndefined(value, depth + 1);
+        // defineProperty, not `result[key] =`: assigning an own `__proto__` key
+        // would change the copy's prototype and hide the key from the schema.
+        Object.defineProperty(result, key, {
+          value: stripUndefined(value, depth + 1),
+          configurable: true,
+          enumerable: true,
+          writable: true,
+        });
       }
     }
     return result;
