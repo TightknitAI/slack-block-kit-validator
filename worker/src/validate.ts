@@ -42,21 +42,6 @@ const jsonResponse = (
   });
 
 /**
- * `JSON.parse` reviver that drops keys known to be prototype-pollution
- * vectors. Modern V8 already treats `__proto__` in JSON as a plain string
- * property (not a `[[Prototype]]` write), so this is defense-in-depth on top
- * of the validator's own stripUndefined walker — but cheap, and protects
- * against any downstream code that reads these keys.
- */
-const safeJsonParse = (raw: string): unknown =>
-  JSON.parse(raw, (key, value) => {
-    if (key === "__proto__" || key === "constructor" || key === "prototype") {
-      return undefined;
-    }
-    return value;
-  });
-
-/**
  * Streams the request body and aborts at MAX_BODY_BYTES, so a malicious
  * client can't force the worker to buffer the platform-cap-sized body
  * (~100 MB) before the size check. Bytes are tracked on raw chunk
@@ -127,7 +112,7 @@ const readBoundedJson = async (
   }
 
   try {
-    return { ok: true, value: safeJsonParse(raw) };
+    return { ok: true, value: JSON.parse(raw) as unknown };
   } catch (e) {
     return {
       ok: false,
