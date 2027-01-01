@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.29](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.28...slack-block-kit-validator-v0.1.29) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** raise the hono override floor to 4.13.28 (ENG-8052) ([#163](https://github.com/TightknitAI/slack-block-kit-validator/issues/163)) ([2d1f8e3](https://github.com/TightknitAI/slack-block-kit-validator/commit/2d1f8e3e6af03c6cd4ba53853e66c060f0d787e5))
+* report unknown __proto__, constructor and prototype keys (ENG-8159) ([#177](https://github.com/TightknitAI/slack-block-kit-validator/issues/177)) ([e7805b6](https://github.com/TightknitAI/slack-block-kit-validator/commit/e7805b6a0308d08ebb631131a5309519bc34caa4))
+
 ## [0.1.28](https://github.com/TightknitAI/slack-block-kit-validator/compare/slack-block-kit-validator-v0.1.27...slack-block-kit-validator-v0.1.28) (2026-12-22)
 
 
