@@ -61,7 +61,7 @@
     "@vitest/coverage-v8": "^4.1.12",
     "ajv-cli": "^5.0.0",
     "esbuild": "^0.28.0",
-    "fast-check": "^4.8.0",
+    "fast-check": "^5.0.1",
     "json-schema-to-typescript": "^15.0.4",
     "lefthook": "^2.1.5",
     "tinybench": "^6.0.2",
